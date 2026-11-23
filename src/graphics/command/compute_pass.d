@@ -24,14 +24,6 @@ ref ComputePass bind_all(TypeSeq...)(return ref ComputePass pass, TypeSeq bindab
 			][0]
 		);
 	}
-	static if (contain_type!(StorageBuffer, TypeSeq))
-	{
-		pass.bind(
-			0, cast(StorageBuffer[])[
-				filter_by_type!(StorageBuffer, bindable_list)
-			]
-		);
-	}
 	static if (contain_type!(GfxTexture, TypeSeq))
 	{
 		sampler_binding ~= (cast(GfxTexture[])[
@@ -49,6 +41,14 @@ ref ComputePass bind_all(TypeSeq...)(return ref ComputePass pass, TypeSeq bindab
 	if (sampler_binding.length > 0)
 	{
 		pass.bind(0, sampler_binding,);
+	}
+	static if (contain_type!(StorageBuffer, TypeSeq))
+	{
+		pass.bind(
+			0, cast(StorageBuffer[])[
+				filter_by_type!(StorageBuffer, bindable_list)
+			]
+		);
 	}
 	return pass;
 }
