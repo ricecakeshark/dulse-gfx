@@ -39,7 +39,8 @@ protected:
 	ref TargetInfo index(in string index) pure nothrow @nogc @safe
 	in (index in this.target_info_list)
 	{
-		return target_info_list[index];
+		auto target_info = index in this.target_info_list;
+		return *target_info;
 	}
 }
 
