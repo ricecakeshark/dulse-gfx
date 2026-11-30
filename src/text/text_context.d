@@ -167,7 +167,7 @@ class GfxTextContext
 		return this;
 	}
 	// font string size
-	typeof(this) get_string_size(in string text, out int w, out int h)
+	typeof(this) get_string_size(string text, out int w, out int h)
 	{
 		text_font.get_string_size(text, w, h);
 		return this;

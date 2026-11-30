@@ -5,7 +5,7 @@ import dulse_gfx.graphics.resource.texture;
 
 alias Sampler = GpuSampler;
 
-ref GpuSampler set_to(ref GpuSampler sampler, GfxTexture[] texture_list...)
+ref GpuSampler set_to(return ref GpuSampler sampler, GfxTexture[] texture_list...)
 in (sampler !is null, "sampler is null")
 {
 	foreach (ref texture; texture_list)

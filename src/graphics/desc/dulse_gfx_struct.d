@@ -10,7 +10,7 @@ struct GfxCopyBufferSequence
 	this(GpuBufferTransferBuffer bt_buffer, GpuBuffer[] buffer_list...)
 	{
 		this.bt_buffer = bt_buffer;
-		this.buffer_list = buffer_list;
+		this.buffer_list = buffer_list.dup;
 		return;
 	}
 }
@@ -31,7 +31,7 @@ struct GfxCopyTextureSequence
 	this(GpuTextureTransferBuffer tt_buffer, GpuTexture[] texture_list...)
 	{
 		this.tt_buffer = tt_buffer;
-		this.texture_list = texture_list;
+		this.texture_list = texture_list.dup;
 		return;
 	}
 }

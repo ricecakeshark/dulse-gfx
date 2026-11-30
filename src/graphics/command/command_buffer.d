@@ -33,7 +33,7 @@ CommandBuffer copy(
 	void delegate(ref GpuCopyPass) dlg,
 )
 {
-	scope GpuCopyPass copy_pass = GpuCopyPass(command_buffer);
+	GpuCopyPass copy_pass = GpuCopyPass(command_buffer);
 	copy_pass.begin();
 	dlg(copy_pass);
 	copy_pass.end();
@@ -77,8 +77,12 @@ in (ColorTargetInfo.contain_all!TypeSeq)
 {
 	scope RenderPass render_pass = RenderPass(command_buffer);
 	render_pass.begin(
-		cast(GpuColorTargetInfo[])[filter_by_type!(GpuColorTargetInfo, info_list)],
-		(cast(GpuDepthStencilTargetInfo[])[filter_by_type!(GpuDepthStencilTargetInfo, info_list)])[0],
+		cast(GpuColorTargetInfo[])[
+		filter_by_type!(GpuColorTargetInfo, info_list)
+	],
+		(cast(GpuDepthStencilTargetInfo[])[
+			filter_by_type!(GpuDepthStencilTargetInfo, info_list)
+	])[0],
 	);
 	dlg(render_pass);
 	render_pass.end();
@@ -92,7 +96,7 @@ CommandBuffer render(
 	in GpuDepthStencilTargetInfo depth_stencil_target_info,
 )
 {
-	scope RenderPass render_pass = RenderPass(command_buffer);
+	RenderPass render_pass = RenderPass(command_buffer);
 	render_pass.begin(
 		color_target_info_list,
 		depth_stencil_target_info,
@@ -108,7 +112,7 @@ CommandBuffer render(
 	in GpuColorTargetInfo[] color_target_info_list,
 )
 {
-	scope RenderPass render_pass = RenderPass(command_buffer);
+	RenderPass render_pass = RenderPass(command_buffer);
 	render_pass.begin(
 		color_target_info_list,
 	);
@@ -123,7 +127,7 @@ CommandBuffer compute(
 	void delegate(ref ComputePass) dlg,
 )
 {
-	scope ComputePass compute_pass = ComputePass(command_buffer);
+	ComputePass compute_pass = ComputePass(command_buffer);
 	compute_pass.begin();
 	dlg(compute_pass);
 	compute_pass.end();
@@ -138,23 +142,23 @@ CommandBuffer compute(TypeSeq...)(
 {
 	import std : map, array;
 
-	scope ComputePass compute_pass = ComputePass(command_buffer);
+	ComputePass compute_pass = ComputePass(command_buffer);
 
 	compute_pass.begin(
 		(cast(GpuStorageTextureReadWriteBinding[])[
-				filter_by_type!(GpuStorageTextureReadWriteBinding, bindable_list),
-			])
-			~ (cast(GfxTexture[])[filter_by_type!(GfxTexture, bindable_list)])
-			.map!(tex => GpuStorageTextureReadWriteBinding(cast(GpuTexture)tex))
+		filter_by_type!(GpuStorageTextureReadWriteBinding, bindable_list),
+	])
+		~ (cast(GfxTexture[])[filter_by_type!(GfxTexture, bindable_list)])
+			.map!(tex => GpuStorageTextureReadWriteBinding(cast(GpuTexture) tex))
 			.array,
-			(cast(GpuStorageBufferReadWriteBinding[])[
-					filter_by_type!(GpuStorageBufferReadWriteBinding, bindable_list),
-				])
-			~ (cast(StorageBuffer[])[
-					filter_by_type!(StorageBuffer, bindable_list)
-				])
-			.map!(sb => GpuStorageBufferReadWriteBinding(sb))
-			.array
+		(cast(GpuStorageBufferReadWriteBinding[])[
+			filter_by_type!(GpuStorageBufferReadWriteBinding, bindable_list),
+	])
+		~ (cast(StorageBuffer[])[
+			filter_by_type!(StorageBuffer, bindable_list)
+	])
+		.map!(sb => GpuStorageBufferReadWriteBinding(sb))
+		.array
 	);
 	dlg(compute_pass);
 	compute_pass.end();
@@ -168,7 +172,7 @@ CommandBuffer compute(
 	in GpuStorageBufferReadWriteBinding[] buffer_binding_list,
 )
 {
-	scope ComputePass compute_pass = ComputePass(command_buffer);
+	ComputePass compute_pass = ComputePass(command_buffer);
 	compute_pass.begin(
 		texture_binding_list,
 		buffer_binding_list,
@@ -185,7 +189,7 @@ CommandBuffer compute(
 	in GpuStorageTextureReadWriteBinding[] texture_binding_list,
 )
 {
-	scope ComputePass compute_pass = ComputePass(command_buffer);
+	ComputePass compute_pass = ComputePass(command_buffer);
 	compute_pass.begin(
 		texture_binding_list,
 	);

@@ -44,13 +44,13 @@ struct Mouse
 {
 	RingBuffer!(MouseState, 5) state_list;
 
-	ref typeof(this) initialize()
+	ref typeof(this) initialize() return
 	{
 		this.state_list.fill();
 		return this;
 	}
 
-	ref typeof(this) process()
+	ref typeof(this) process() return
 	{
 		this.state_list.append(this.state_list.tail);
 		catch_up(this.state_list.tail);
